@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAKIMA STUDIO · 玛奇玛 v2ProPlus 语音工作室</title>
+  <style>
+    :root {
+      --bg: #08070d;
+      --bg-panel: rgba(19, 17, 29, 0.84);
+      --bg-card: rgba(27, 24, 41, 0.78);
+      --bg-card-hover: rgba(38, 33, 58, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(245, 158, 11, 0.42);
+      --violet: #f59e0b;
+      --violet-deep: #b91c1c;
+      --rose: #f43f5e;
+      --amber: #f5c26b;
+      --mint: #34d399;
+      --text: #f4f2ff;
+      --text-sub: #a5a0be;
+      --text-dim: #6f6a89;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans JP", sans-serif;
+      background:
+        radial-gradient(900px 520px at 12% -5%, rgba(185, 28, 28, 0.24), transparent 60%),
+        radial-gradient(750px 480px at 92% 6%, rgba(244, 63, 94, 0.16), transparent 58%),
+        radial-gradient(600px 500px at 50% 105%, rgba(245, 158, 11, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dc2626 0%, #f43f5e 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.32);
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-title span {
+      color: var(--violet);
+      font-weight: 500;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(10, 9, 16, 0.72);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.34), rgba(244, 63, 94, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45);
+    }
+
+    .hw-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+
+    /* Pages */
+    .page { display: none; animation: fadeIn 0.22s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .studio-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Mood Preset Cards */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) {
+      .preset-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .preset-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 12px 11px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .preset-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(245, 158, 11, 0.35);
+      transform: translateY(-1px);
+    }
+    .preset-card.selected {
+      background: linear-gradient(145deg, rgba(185, 28, 28, 0.25), rgba(244, 63, 94, 0.15));
+      border-color: var(--violet);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 10px 26px rgba(185, 28, 28, 0.18);
+    }
+    .preset-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .preset-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .preset-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #ddd6fe;
+      white-space: nowrap;
+    }
+    .preset-mood {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+    .preset-play-btn {
+      margin-top: 4px;
+      align-self: flex-start;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #e9d5ff;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-play-btn:hover {
+      background: rgba(245, 158, 11, 0.3);
+      border-color: var(--violet);
+    }
+
+    /* Custom Ref Box */
+    .custom-ref-box {
+      display: none;
+      background: rgba(12, 11, 20, 0.72);
+      border: 1px dashed rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .custom-ref-box.show { display: flex; }
+
+    /* Language Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+    .pill.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--violet);
+      color: #fff;
+    }
+
+    /* Textarea */
+    .script-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    textarea.script-input {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      background: rgba(10, 9, 17, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px 28px;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.6;
+      outline: none;
+      transition: border-color 0.18s;
+      font-family: inherit;
+    }
+    textarea.script-input:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+    .char-count {
+      position: absolute;
+      right: 18px;
+      bottom: 8px;
+      font-size: 11px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fff;
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 14px;
+      padding: 14px;
+      background: rgba(11, 10, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) {
+      .controls-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+    .ctrl label b { color: var(--violet); font-weight: 600; }
+    .ctrl input[type="range"] {
+      width: 100%;
+      accent-color: var(--violet);
+      cursor: pointer;
+    }
+    .ctrl select, .ctrl input[type="number"], .ctrl input[type="text"] {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .ctrl select option { background: #141122; color: #fff; }
+
+    /* Epoch bar + CTA */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .epoch-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .epoch-select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      outline: none;
+    }
+    .epoch-select option { background: #141122; }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #dc2626 0%, #e11d48 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.32);
+      transition: all 0.18s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(220, 38, 38, 0.42);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Waveform Studio Player */
+    .player-card {
+      background: linear-gradient(160deg, rgba(28, 23, 46, 0.92), rgba(16, 14, 26, 0.94));
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .player-now {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .player-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .player-meta {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    /* Floating Bottom Dock for Tab 2 & 3 */
+    .dock-player {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(110px);
+      width: min(760px, calc(100vw - 32px));
+      background: rgba(18, 15, 31, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+      transition: transform 0.24s ease;
+      z-index: 900;
+    }
+    .dock-player.show { transform: translateX(-50%) translateY(0); }
+    .dock-bar-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dock-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .dock-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #f43f5e);
+    }
+    canvas#waveCanvas {
+      width: 100%;
+      height: 86px;
+      border-radius: 10px;
+      background: rgba(8, 7, 13, 0.72);
+      border: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .play-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #f43f5e);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+    }
+    .play-circle:hover { transform: scale(1.05); }
+    .timecode {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      flex: 1;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--violet);
+      background: rgba(245, 158, 11, 0.16);
+    }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 405px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .history-list::-webkit-scrollbar { width: 6px; }
+    .history-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 6px; }
+    .hist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.15s;
+    }
+    .hist-item:hover { border-color: rgba(245, 158, 11, 0.35); }
+    .hist-item.playing { border-color: var(--rose); background: rgba(244, 63, 94, 0.12); }
+    .hist-play {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fff; cursor: pointer; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 12px;
+    }
+    .hist-info { flex: 1; min-width: 0; }
+    .hist-text {
+      font-size: 13px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hist-sub {
+      font-size: 11px; color: var(--text-sub);
+      display: flex; gap: 8px; margin-top: 2px;
+    }
+    .hist-del {
+      border: none; background: transparent; color: var(--text-dim);
+      cursor: pointer; font-size: 14px; padding: 4px 6px;
+    }
+    .hist-del:hover { color: var(--rose); }
+
+    /* A/B Comparison Lab */
+    .ab-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.16), rgba(244, 63, 94, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: var(--radius);
+    }
+    .ab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .ab-grid { grid-template-columns: 1fr; }
+    }
+    .ab-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ab-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .tag-heldout {
+      font-size: 11px; padding: 2px 9px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+    .tag-iconic {
+      font-size: 11px; padding: 2px 9px; border-radius: 999px;
+      background: rgba(245, 194, 107, 0.15);
+      border: 1px solid rgba(245, 194, 107, 0.4);
+      color: #fde68a;
+    }
+    .ab-quote {
+      background: rgba(10, 9, 17, 0.72);
+      border-left: 3px solid var(--violet);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+    .ab-jp { font-size: 15px; font-weight: 600; color: #fff; }
+    .ab-zh { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; }
+
+    .ab-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ab-side {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ab-side.orig { border-top: 2px solid var(--amber); }
+    .ab-side.ai { border-top: 2px solid var(--rose); }
+    .ab-side-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .ab-side.orig .ab-side-head { color: var(--amber); }
+    .ab-side.ai .ab-side-head { color: #fda4af; }
+    .ab-play-btn {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ab-play-btn:hover { background: rgba(245, 158, 11, 0.25); border-color: var(--violet); }
+    .ab-play-btn.active { background: linear-gradient(135deg, #dc2626, #e11d48); border-color: transparent; }
+
+    .ab-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-pill {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+    }
+    .metric-pill b { color: #fff; }
+
+    /* Showcase & Info */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 780px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat-k { font-size: 12px; color: var(--text-sub); }
+    .stat-v { font-size: 22px; font-weight: 800; color: #fff; margin-top: 4px; }
+    .stat-s { font-size: 11.5px; color: var(--violet); margin-top: 2px; }
+
+    table.bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.bench-table th, table.bench-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    table.bench-table th { color: var(--text-sub); font-weight: 600; font-size: 12px; }
+    table.bench-table tr.best td { background: rgba(245, 158, 11, 0.12); color: #fff; font-weight: 600; }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: rgba(23, 20, 36, 0.96);
+      border: 1px solid var(--violet);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .spinner {
+      width: 15px; height: 15px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">MK</div>
+        <div>
+          <div class="brand-title">MAKIMA VOICE STUDIO <span>v2ProPlus</span></div>
+          <div class="brand-sub">《链锯人：蕾塞篇》楠木灯 · 玛奇玛声线 · 本地离线微调合成工作台</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="studio">语音工作室</button>
+        <button class="nav-tab" data-tab="compare">原声 vs AI 对比</button>
+        <button class="nav-tab" data-tab="showcase">验收样音与评测</button>
+      </nav>
+
+      <div class="hw-badges">
+        <span class="badge"><span class="dot-live"></span><span id="gpuLabel">RTX 5060 · CUDA</span></span>
+        <span class="badge" id="activeWeightBadge">GPT e8 + HQ-Hybrid</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: VOICE STUDIO -->
+    <section id="tab-studio" class="page active">
+      <div class="studio-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <span>1. 选择玛奇玛声线语气（点击卡片试听原片参考）</span>
+            <label style="font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text-sub);display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="useAuxRef" style="accent-color:var(--violet);" /> 多参考融合（默认关闭防发糊）
+            </label>
+          </div>
+
+          <div class="preset-grid" id="presetGrid"></div>
+
+          <div class="custom-ref-box" id="customRefBox">
+            <div style="font-size:12.5px;color:#ddd6fe;font-weight:600;">自定义参考音频（上传 3–10 秒干声 WAV）</div>
+            <input type="file" id="customRefFile" accept=".wav,.mp3,.flac" style="font-size:12.5px;color:var(--text-sub);" />
+            <div style="display:grid;grid-template-columns:2.4fr 1fr;gap:8px;">
+              <input type="text" id="customPromptText" placeholder="参考音频对应文本（可留空走无文本参考）" style="background:rgba(255,255,255,0.05);border:1px solid var(--border);color:#fff;border-radius:8px;padding:7px 10px;font-size:12.5px;" />
+              <select id="customPromptLang" style="background:rgba(255,255,255,0.05);border:1px solid var(--border);color:#fff;border-radius:8px;padding:7px 10px;font-size:12.5px;">
+                <option value="all_ja">日语 (all_ja)</option>
+                <option value="all_zh">中文 (all_zh)</option>
+                <option value="en">英语 (en)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel-title"><span>2. 输入台词与语种</span></div>
+          <div class="pill-row" id="langPills">
+            <button class="pill active" data-lang="all_ja">纯日语</button>
+            <button class="pill" data-lang="all_zh">纯中文</button>
+            <button class="pill" data-lang="ja">日英混合</button>
+            <button class="pill" data-lang="zh">中英混合</button>
+            <button class="pill" data-lang="en">纯英语</button>
+            <button class="pill" data-lang="auto">自动多语种</button>
+          </div>
+
+          <div class="script-wrap">
+            <textarea class="script-input" id="scriptInput" placeholder="输入想让玛奇玛说的日语、中文或混合台词…">私の命令は絶対だよ。いい子にしていれば、ちゃんとご褒美をあげるからね。</textarea>
+            <span class="char-count" id="charCount">0 字</span>
+          </div>
+
+          <div class="demo-chips">
+            <button class="chip" data-lang="all_ja" data-style="calm" data-text="私の命令は絶対だよ。いい子にしていれば、ちゃんとご褒美をあげるからね。">🔴 日语支配威压</button>
+            <button class="chip" data-lang="all_ja" data-style="gentle" data-text="今日はとても静かな午後だね。もう少しだけ、私とお話ししていかない？">🎬 日语柔和午后</button>
+            <button class="chip" data-lang="all_zh" data-style="gentle" data-text="今天的天气很舒服呢，难得休息，要不要陪我一起去看场电影？">☕ 中文温柔邀约</button>
+            <button class="chip" data-lang="all_zh" data-style="calm" data-text="只要你乖乖听我的话，不管什么愿望，我都可以替你实现哦。">⛓ 中文优雅掌控</button>
+            <button class="chip" data-lang="all_ja" data-style="dominant" data-text="だから、私は田舎のネズミが好きなんだ。とても安心するの。">🌾 乡下老鼠语调</button>
+          </div>
+
+          <div class="panel-title"><span>3. 合成参数与权重</span></div>
+          <div class="controls-grid">
+            <div class="ctrl">
+              <label>语速 <b id="speedVal">1.00x</b></label>
+              <input type="range" id="speedRange" min="0.7" max="1.35" step="0.02" value="1.0" />
+            </div>
+            <div class="ctrl">
+              <label>情感温度 <b id="tempVal">0.82</b></label>
+              <input type="range" id="tempRange" min="0.2" max="1.3" step="0.05" value="0.82" />
+            </div>
+            <div class="ctrl">
+              <label>句间停顿 <b id="fragVal">0.25s</b></label>
+              <input type="range" id="fragRange" min="0.05" max="0.6" step="0.05" value="0.25" />
+            </div>
+            <div class="ctrl">
+              <label>切分方式</label>
+              <select id="splitSelect">
+                <option value="cut5">按标点智能切分 (推荐)</option>
+                <option value="cut0">不切分 (短句最连贯)</option>
+                <option value="cut1">凑四句一切</option>
+                <option value="cut2">凑50字一切</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <label>Top-K / 重复惩罚</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <input type="number" id="topKInput" value="15" min="1" max="50" />
+                <input type="number" id="repInput" value="1.35" step="0.05" min="1.0" max="2.0" />
+              </div>
+            </div>
+            <div class="ctrl">
+              <label>随机种子 (-1 随机)</label>
+              <input type="number" id="seedInput" value="42" />
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <div class="epoch-switch">
+              <span>权重：</span>
+              <select class="epoch-select" id="gptSelect"></select>
+              <select class="epoch-select" id="sovitsSelect"></select>
+              <button class="btn-ghost" id="applyWeightBtn">热切换</button>
+            </div>
+
+            <button class="btn-primary" id="synthBtn">
+              <span id="synthBtnText">生成玛奇玛语音</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: WAVEFORM PLAYER + HISTORY -->
+        <div class="panel">
+          <div class="panel-title"><span>波形试听台</span><span id="playerMetrics" style="text-transform:none;letter-spacing:0;font-weight:500;">就绪</span></div>
+
+          <div class="player-card">
+            <div class="player-now">
+              <div style="min-width:0;">
+                <div class="player-label" id="nowTitle">点击左侧「生成玛奇玛语音」或下方任意记录播放</div>
+                <div class="player-meta" id="nowSub">32kHz 16-bit Mono · Web Audio 实时波形</div>
+              </div>
+            </div>
+            <canvas id="waveCanvas" width="600" height="172"></canvas>
+            <div class="player-controls">
+              <button class="play-circle" id="playPauseBtn" title="播放 / 暂停">▶</button>
+              <div class="timecode" id="timecode">00:00.0 / 00:00.0</div>
+              <a class="btn-ghost" id="downloadBtn" href="#" download style="display:none;">下载 WAV</a>
+            </div>
+          </div>
+
+          <div class="panel-title">
+            <span>历史生成记录</span>
+            <span style="font-size:11.5px;text-transform:none;letter-spacing:0;font-weight:400;">自动存档至 outputs/webui_history</span>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ORIGINAL VS AI COMPARISON -->
+    <section id="tab-compare" class="page">
+      <div class="ab-intro">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:#fff;">原片楠木灯原声 vs 玛奇玛 v2ProPlus 合成对比</div>
+          <div style="font-size:13px;color:var(--text-sub);margin-top:3px;">
+            以下 5 组同句对比中，前 <b>4 条为训练阶段完全未见过的原片留出句（Held-out）</b>，双方均已统一响度至 -20 LUFS / 32kHz 保证公平听感。点击任意按钮即可在波形试听台无缝切换对比，也可点「实时重合成」体验当前权重现推效果。
+          </div>
+        </div>
+        <button class="btn-ghost" id="stopCompareBtn">停止播放</button>
+      </div>
+      <div class="ab-grid" id="abGrid"></div>
+    </section>
+
+    <!-- TAB 3: SHOWCASE & BENCHMARK -->
+    <section id="tab-showcase" class="page">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-k">高净度 HQ 训练集</div>
+          <div class="stat-v">43 句 / 1.84m</div>
+          <div class="stat-s">单遍 BS-Roformer · 中位 SNR +34.6 dB</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">抗电音主力权重</div>
+          <div class="stat-v">HQ Hybrid</div>
+          <div class="stat-s">GPT e8 + 70%HQ编码 / 90%棚录声码器 (fp32)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">日语声纹相似度</div>
+          <div class="stat-v">0.872</div>
+          <div class="stat-s">距蕾塞正差值 +0.209 · 零串音</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-k">跨语种中文清晰度</div>
+          <div class="stat-v">97.8%</div>
+          <div class="stat-s">单参考 fp32 · 速度 1.0x 防发糊</div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="panel">
+          <div class="panel-title"><span>4 条阶段 6 验收样音（中 / 日文）</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;" id="showcaseList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>多轮次 HQ Hybrid 客观评测对比（e4–e10 & Raw）</span></div>
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>GPT 权重</th>
+                <th>Whisper 清晰度</th>
+                <th>玛奇玛声纹相似度</th>
+                <th>距蕾塞差值</th>
+                <th>评估</th>
+              </tr>
+            </thead>
+            <tbody id="benchBody"></tbody>
+          </table>
+          <p style="font-size:12px;color:var(--text-sub);margin-top:14px;line-height:1.6;">
+            说明：99 条数据集在 GPT-SoVITS 内部会做 2× 采样，因此 <code>e5</code> 实际等效 10 轮遍历，处于泛化与音色贴合的最佳平衡点；<code>e15</code> 虽训练集准确率达 99.4%，但在跨语种中文上已出现轻微过拟合。你可以在「语音工作室」底部随时热切换对比。
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="dock-player" id="dockPlayer">
+    <button class="play-circle" id="dockPlayBtn" style="width:36px;height:36px;font-size:14px;">▶</button>
+    <div class="dock-bar-wrap">
+      <div class="dock-title" id="dockTitle">未播放</div>
+      <div class="dock-progress" id="dockProgress"><div class="dock-progress-fill" id="dockFill"></div></div>
+    </div>
+    <div class="timecode" id="dockTime" style="flex:0 0 auto;font-size:11.5px;">00:00.0 / 00:00.0</div>
+    <button class="hist-del" id="dockCloseBtn" title="收起">✕</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      presets: [],
+      selectedStyle: "calm",
+      selectedLang: "all_ja",
+      history: [],
+      comparisons: [],
+      audio: new Audio(),
+      audioCtx: null,
+      peaks: null,
+      currentUrl: null,
+      currentBtn: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00.0";
+      const m = Math.floor(sec / 60);
+      const s = sec - m * 60;
+      return `${String(m).padStart(2, "0")}:${s.toFixed(1).padStart(4, "0")}`;
+    }
+
+    // Tabs
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "studio") {
+          $("dockPlayer").classList.remove("show");
+        } else if (state.currentUrl && !state.audio.paused) {
+          $("dockPlayer").classList.add("show");
+        }
+      });
+    });
+
+    // Language pills
+    document.querySelectorAll("#langPills .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#langPills .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.selectedLang = btn.dataset.lang;
+      });
+    });
+
+    // Demo chips
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("scriptInput").value = btn.dataset.text;
+        updateCharCount();
+        selectLang(btn.dataset.lang);
+        selectPreset(btn.dataset.style);
+      });
+    });
+
+    function selectLang(lang) {
+      state.selectedLang = lang;
+      document.querySelectorAll("#langPills .pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    function selectPreset(id) {
+      state.selectedStyle = id;
+      document.querySelectorAll(".preset-card").forEach((c) => {
+        c.classList.toggle("selected", c.dataset.id === id);
+      });
+      $("customRefBox").classList.toggle("show", id === "custom");
+    }
+
+    function updateCharCount() {
+      $("charCount").textContent = `${$("scriptInput").value.trim().length} 字`;
+    }
+    $("scriptInput").addEventListener("input", updateCharCount);
+    updateCharCount();
+
+    // Sliders
+    $("speedRange").addEventListener("input", (e) => $("speedVal").textContent = Number(e.target.value).toFixed(2) + "x");
+    $("tempRange").addEventListener("input", (e) => $("tempVal").textContent = Number(e.target.value).toFixed(2));
+    $("fragRange").addEventListener("input", (e) => $("fragVal").textContent = Number(e.target.value).toFixed(2) + "s");
+
+    // Web Audio Waveform Renderer
+    async function loadAudioIntoPlayer(url, title, subtitle, triggerBtn = null) {
+      if (state.currentBtn && state.currentBtn !== triggerBtn) {
+        state.currentBtn.classList.remove("active");
+      }
+      if (state.currentUrl === url && !state.audio.paused) {
+        state.audio.pause();
+        if (triggerBtn) triggerBtn.classList.remove("active");
+        return;
+      }
+
+      state.currentUrl = url;
+      state.currentBtn = triggerBtn;
+      if (triggerBtn) triggerBtn.classList.add("active");
+
+      $("nowTitle").textContent = title;
+      $("nowSub").textContent = subtitle;
+      $("dockTitle").textContent = `${title}  ·  ${subtitle}`;
+      if (!$("tab-studio").classList.contains("active")) {
+        $("dockPlayer").classList.add("show");
+      }
+      const dl = $("downloadBtn");
+      dl.href = url;
+      dl.download = url.split("/").pop();
+      dl.style.display = "inline-block";
+
+      state.audio.src = url;
+      state.audio.currentTime = 0;
+      state.audio.play().catch(() => {});
+
+      try {
+        if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const resp = await fetch(url);
+        const buf = await resp.arrayBuffer();
+        const decoded = await state.audioCtx.decodeAudioData(buf);
+        const ch = decoded.getChannelData(0);
+        const bars = 96;
+        const step = Math.max(1, Math.floor(ch.length / bars));
+        const peaks = new Float32Array(bars);
+        let maxP = 0.01;
+        for (let i = 0; i < bars; i++) {
+          let sum = 0;
+          const start = i * step;
+          const end = Math.min(ch.length, start + step);
+          for (let j = start; j < end; j++) sum = Math.max(sum, Math.abs(ch[j]));
+          peaks[i] = sum;
+          if (sum > maxP) maxP = sum;
+        }
+        for (let i = 0; i < bars; i++) peaks[i] /= maxP;
+        state.peaks = peaks;
+        drawWave();
+      } catch (err) {
+        state.peaks = null;
+        drawWave();
+      }
+    }
+
+    function drawWave() {
+      const canvas = $("waveCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const peaks = state.peaks || new Float32Array(96).fill(0.12);
+      const ratio = state.audio.duration ? (state.audio.currentTime / state.audio.duration) : 0;
+      const n = peaks.length;
+      const gap = 2.5;
+      const bw = (W - 24 - gap * (n - 1)) / n;
+
+      for (let i = 0; i < n; i++) {
+        const h = Math.max(6, peaks[i] * (H - 28));
+        const x = 12 + i * (bw + gap);
+        const y = (H - h) / 2;
+        const played = (i / n) <= ratio;
+        if (played) {
+          const g = ctx.createLinearGradient(0, y, 0, y + h);
+          g.addColorStop(0, "#fbbf24");
+          g.addColorStop(1, "#f43f5e");
+          ctx.fillStyle = g;
+        } else {
+          ctx.fillStyle = "rgba(245, 158, 11, 0.24)";
+        }
+        ctx.beginPath();
+        ctx.roundRect(x, y, bw, h, 3);
+        ctx.fill();
+      }
+    }
+
+    $("waveCanvas").addEventListener("click", (e) => {
+      if (!state.audio.duration) return;
+      const rect = e.target.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      state.audio.currentTime = frac * state.audio.duration;
+      drawWave();
+    });
+
+    $("playPauseBtn").addEventListener("click", () => {
+      if (!state.currentUrl) return;
+      if (state.audio.paused) state.audio.play();
+      else state.audio.pause();
+    });
+
+    $("stopCompareBtn").addEventListener("click", () => {
+      state.audio.pause();
+      if (state.currentBtn) state.currentBtn.classList.remove("active");
+    });
+
+    $("dockPlayBtn").addEventListener("click", () => {
+      if (!state.currentUrl) return;
+      if (state.audio.paused) state.audio.play();
+      else state.audio.pause();
+    });
+    $("dockCloseBtn").addEventListener("click", () => {
+      state.audio.pause();
+      $("dockPlayer").classList.remove("show");
+    });
+    $("dockProgress").addEventListener("click", (e) => {
+      if (!state.audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      state.audio.currentTime = frac * state.audio.duration;
+    });
+
+    state.audio.addEventListener("play", () => { $("playPauseBtn").textContent = "❚❚"; $("dockPlayBtn").textContent = "❚❚"; });
+    state.audio.addEventListener("pause", () => {
+      $("playPauseBtn").textContent = "▶";
+      $("dockPlayBtn").textContent = "▶";
+      if (state.currentBtn) state.currentBtn.classList.remove("active");
+    });
+    state.audio.addEventListener("ended", () => {
+      $("playPauseBtn").textContent = "▶";
+      $("dockPlayBtn").textContent = "▶";
+      if (state.currentBtn) state.currentBtn.classList.remove("active");
+      drawWave();
+    });
+    state.audio.addEventListener("timeupdate", () => {
+      const tc = `${fmtTime(state.audio.currentTime)} / ${fmtTime(state.audio.duration || 0)}`;
+      $("timecode").textContent = tc;
+      $("dockTime").textContent = tc;
+      const pct = state.audio.duration ? (state.audio.currentTime / state.audio.duration * 100) : 0;
+      $("dockFill").style.width = `${pct.toFixed(1)}%`;
+      drawWave();
+    });
+
+    // Render Presets
+    function renderPresets(presets) {
+      const grid = $("presetGrid");
+      grid.innerHTML = "";
+      presets.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "preset-card" + (p.id === state.selectedStyle ? " selected" : "");
+        card.dataset.id = p.id;
+        card.innerHTML = `
+          <div class="preset-head">
+            <span class="preset-name">${p.name}</span>
+            <span class="preset-tag">${p.tag}</span>
+          </div>
+          <div class="preset-mood">${p.mood}</div>
+          <button class="preset-play-btn" type="button">▶ 试听原片参考 (${p.dur}s)</button>
+        `;
+        card.addEventListener("click", (e) => {
+          if (e.target.classList.contains("preset-play-btn")) return;
+          selectPreset(p.id);
+        });
+        card.querySelector(".preset-play-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          loadAudioIntoPlayer(p.ref_url, `参考原音 · ${p.name}`, `${p.prompt_text} (${p.prompt_chi})`);
+        });
+        grid.appendChild(card);
+      });
+
+      const customCard = document.createElement("div");
+      customCard.className = "preset-card";
+      customCard.dataset.id = "custom";
+      customCard.innerHTML = `
+        <div class="preset-head">
+          <span class="preset-name">自定义参考</span>
+          <span class="preset-tag">上传 WAV</span>
+        </div>
+        <div class="preset-mood">自行上传 3–10 秒干声</div>
+      `;
+      customCard.addEventListener("click", () => selectPreset("custom"));
+      grid.appendChild(customCard);
+    }
+
+    // Render History
+    function renderHistory() {
+      const list = $("historyList");
+      if (!state.history.length) {
+        list.innerHTML = `<div style="font-size:12.5px;color:var(--text-dim);padding:16px;text-align:center;">暂无生成记录，点击「生成玛奇玛语音」试试看</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      state.history.forEach((h) => {
+        const div = document.createElement("div");
+        div.className = "hist-item" + (state.currentUrl === h.url ? " playing" : "");
+        div.innerHTML = `
+          <button class="hist-play" title="播放">▶</button>
+          <div class="hist-info">
+            <div class="hist-text" title="${h.text}">${h.text}</div>
+            <div class="hist-sub">
+              <span>${h.created_at}</span>
+              <span>${h.lang}</span>
+              <span>${h.duration}s</span>
+              ${h.rtf ? `<span>RTF ${h.rtf}</span>` : ""}
+              <span>${h.gpt || ""}</span>
+            </div>
+          </div>
+          <a class="btn-ghost" href="${h.url}" download="${h.filename}" style="padding:4px 8px;font-size:11px;">↓</a>
+          <button class="hist-del" title="删除">✕</button>
+        `;
+        div.querySelector(".hist-play").addEventListener("click", () => {
+          loadAudioIntoPlayer(h.url, h.text, `${h.lang} · ${h.duration}s · ${h.gpt || "v2ProPlus"}`);
+          renderHistory();
+        });
+        div.querySelector(".hist-del").addEventListener("click", async () => {
+          await fetch(`/api/history/${h.id}`, { method: "DELETE" });
+          state.history = state.history.filter((x) => x.id !== h.id);
+          renderHistory();
+          toast("已删除记录");
+        });
+        list.appendChild(div);
+      });
+    }
+
+    // Render Original vs AI Comparisons
+    function renderComparisons(items) {
+      const grid = $("abGrid");
+      grid.innerHTML = "";
+      items.forEach((it) => {
+        const card = document.createElement("div");
+        card.className = "ab-card";
+        const badgeHtml = it.in_train
+          ? `<span class="tag-iconic">经典名台词 · 异参考复现</span>`
+          : `<span class="tag-heldout">未参与训练 · 零泄露留出句</span>`;
+        card.innerHTML = `
+          <div class="ab-top">
+            <div class="ab-title">${it.title} <span style="color:var(--text-dim);font-weight:400;font-size:12px;">(${it.ts})</span></div>
+            ${badgeHtml}
+          </div>
+          <div class="ab-quote">
+            <div class="ab-jp">${it.text}</div>
+            <div class="ab-zh">${it.chi}</div>
+          </div>
+          <div class="ab-pair">
+            <div class="ab-side orig">
+              <div class="ab-side-head"><span>原片玛奇玛原声 (楠木灯)</span><span>${it.orig_dur}s</span></div>
+              <button class="ab-play-btn btn-orig">▶ 播放原片干声</button>
+            </div>
+            <div class="ab-side ai">
+              <div class="ab-side-head"><span>v2ProPlus 合成声线</span><span class="ai-dur">${it.ai_dur}s</span></div>
+              <button class="ab-play-btn btn-ai">▶ 播放 AI 合成</button>
+            </div>
+          </div>
+          <div class="ab-metrics">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="metric-pill">原声-AI 相似度 <b>${(it.pair_sim_orig_vs_ai * 100).toFixed(1)}%</b></span>
+              <span class="metric-pill">AI-玛奇玛锚点 <b>${(it.ai_sim_makima * 100).toFixed(1)}%</b></span>
+              <span class="metric-pill">吐字还原 <b>${Math.round(it.ai_text_sim * 100)}%</b></span>
+            </div>
+            <button class="btn-ghost btn-resynth">换当前权重重说这句</button>
+          </div>
+        `;
+        const btnOrig = card.querySelector(".btn-orig");
+        const btnAi = card.querySelector(".btn-ai");
+        const btnResynth = card.querySelector(".btn-resynth");
+
+        btnOrig.addEventListener("click", () => {
+          loadAudioIntoPlayer(it.orig_url, `[原片原声] ${it.text}`, `原片 ${it.ts} · 上田丽奈干声 (${it.orig_dur}s)`, btnOrig);
+        });
+        btnAi.addEventListener("click", () => {
+          loadAudioIntoPlayer(it.ai_url, `[AI 合成] ${it.text}`, `Makima v2ProPlus 合成 (${it.ai_dur}s)`, btnAi);
+        });
+        btnResynth.addEventListener("click", async () => {
+          btnResynth.disabled = true;
+          btnResynth.textContent = "合成中…";
+          try {
+            const resp = await fetch("/api/resynth_comparison", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                cmp_id: it.id,
+                style: it.style,
+                temperature: Number($("tempRange").value),
+                seed: -1,
+              }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.detail || "失败");
+            it.ai_url = data.url;
+            it.ai_dur = data.duration;
+            card.querySelector(".ai-dur").textContent = `${data.duration}s (${data.gpt_name})`;
+            loadAudioIntoPlayer(data.url, `[实时重合成] ${it.text}`, `${data.gpt_name} · ${data.duration}s`, btnAi);
+            toast(`已用 ${data.gpt_name} 重新合成 (${data.elapsed}s)`);
+          } catch (err) {
+            toast("重合成失败: " + err.message);
+          } finally {
+            btnResynth.disabled = false;
+            btnResynth.textContent = "换当前权重重说这句";
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Render Showcase & Benchmark
+    function renderShowcase(items, bench) {
+      const box = $("showcaseList");
+      box.innerHTML = "";
+      items.forEach((s) => {
+        const d = document.createElement("div");
+        d.className = "hist-item";
+        d.innerHTML = `
+          <button class="hist-play">▶</button>
+          <div class="hist-info">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--violet);">${s.label}</span>
+              <span style="font-size:11px;color:var(--mint);">玛奇玛相似度 ${s.sim_makima} · 清晰度 ${Math.round(s.intelligibility * 100)}%</span>
+            </div>
+            <div class="hist-text" style="white-space:normal;margin-top:3px;">${s.text}</div>
+            ${s.chi ? `<div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">${s.chi}</div>` : ""}
+          </div>
+          <a class="btn-ghost" href="${s.url}" download="${s.filename}">WAV</a>
+        `;
+        d.querySelector(".hist-play").addEventListener("click", () => {
+          loadAudioIntoPlayer(s.url, `${s.label} · ${s.filename}`, s.text);
+        });
+        box.appendChild(d);
+      });
+
+      const tbody = $("benchBody");
+      tbody.innerHTML = "";
+      const notes = {
+        e5: "最优推荐（中/日双稳、音色最贴）",
+        e10: "均衡备选",
+        e15: "轻度过拟合，中文句尾偶发吃字",
+      };
+      ["e5", "e10", "e15"].forEach((ep) => {
+        const row = bench[ep];
+        if (!row) return;
+        const tr = document.createElement("tr");
+        if (ep === "e5") tr.className = "best";
+        tr.innerHTML = `
+          <td>Makima_v2ProPlus_HQ-${ep}.ckpt</td>
+          <td>${(row.avg_int * 100).toFixed(1)}%</td>
+          <td>${row.avg_sim_reze.toFixed(3)}</td>
+          <td>+${row.avg_margin.toFixed(3)}</td>
+          <td>${notes[ep]}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Synthesize action
+    $("synthBtn").addEventListener("click", async () => {
+      const text = $("scriptInput").value.trim();
+      if (!text) { toast("请先输入台词文本"); return; }
+
+      const btn = $("synthBtn");
+      btn.disabled = true;
+      $("synthBtnText").innerHTML = `<span class="spinner"></span> 正在合成…`;
+      const t0 = performance.now();
+
+      try {
+        const fd = new FormData();
+        fd.append("text", text);
+        fd.append("text_lang", state.selectedLang);
+        fd.append("style", state.selectedStyle);
+        fd.append("use_aux_ref", $("useAuxRef").checked ? "true" : "false");
+        fd.append("speed_factor", $("speedRange").value);
+        fd.append("temperature", $("tempRange").value);
+        fd.append("fragment_interval", $("fragRange").value);
+        fd.append("text_split_method", $("splitSelect").value);
+        fd.append("top_k", $("topKInput").value);
+        fd.append("top_p", "0.9");
+        fd.append("repetition_penalty", $("repInput").value);
+        fd.append("seed", $("seedInput").value);
+        if (state.selectedStyle === "custom") {
+          const f = $("customRefFile").files[0];
+          if (!f) throw new Error("请先上传参考音频文件");
+          fd.append("custom_ref_file", f);
+          fd.append("custom_prompt_text", $("customPromptText").value);
+          fd.append("custom_prompt_lang", $("customPromptLang").value);
+        }
+
+        const resp = await fetch("/api/synthesize", { method: "POST", body: fd });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "合成失败");
+
+        state.history.unshift(data);
+        renderHistory();
+        $("playerMetrics").textContent = `时长 ${data.duration}s · 耗时 ${data.elapsed}s · RTF ${data.rtf}`;
+        await loadAudioIntoPlayer(data.url, data.text, `${data.lang} · ${data.duration}s · ${data.gpt}`);
+        toast(`合成完成 (${data.duration}s，耗时 ${((performance.now() - t0)/1000).toFixed(1)}s)`);
+      } catch (err) {
+        toast("错误：" + err.message);
+      } finally {
+        btn.disabled = false;
+        $("synthBtnText").textContent = "生成玛奇玛语音";
+      }
+    });
+
+    // Hot-swap weights
+    $("applyWeightBtn").addEventListener("click", async () => {
+      const btn = $("applyWeightBtn");
+      btn.disabled = true;
+      btn.textContent = "切换中…";
+      try {
+        const resp = await fetch("/api/switch_weights", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            gpt_path: $("gptSelect").value,
+            sovits_path: $("sovitsSelect").value,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "切换失败");
+        $("activeWeightBadge").textContent = `GPT ${data.gpt_name.replace("Makima_v2ProPlus_HQ-", "").replace(".ckpt", "")} + ${data.sovits_name.includes("Hybrid") ? "HQ-Hybrid" : (data.sovits_name.includes("StudioBase") ? "StudioBase" : (data.sovits_name.match(/e\d+/)?.[0] || "HQ"))}`;
+        toast(`已切换权重：${data.gpt_name} + ${data.sovits_name}`);
+      } catch (err) {
+        toast("切换失败：" + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "热切换";
+      }
+    });
+
+    // Bootstrap
+    async function init() {
+      drawWave();
+      const resp = await fetch("/api/bootstrap");
+      const data = await resp.json();
+      $("gpuLabel").textContent = `${data.gpu.replace("NVIDIA GeForce ", "")} · ${data.precision || "fp32"}`;
+      const gTag = data.active_weights.gpt_name.replace("Makima_v2ProPlus_HQ-", "").replace(".ckpt", "");
+      const sTag = data.active_weights.sovits_name.includes("Hybrid") ? "HQ-Hybrid" : (data.active_weights.sovits_name.includes("StudioBase") ? "StudioBase" : (data.active_weights.sovits_name.match(/e\d+/)?.[0] || "HQ"));
+      $("activeWeightBadge").textContent = `GPT ${gTag} + ${sTag}`;
+
+      const gptSel = $("gptSelect");
+      gptSel.innerHTML = data.weights.gpt.map((w) =>
+        `<option value="${w.path}" ${w.name === data.active_weights.gpt_name ? "selected" : ""}>${w.name}${w.recommended ? " ★" : ""}</option>`
+      ).join("");
+      const s2Sel = $("sovitsSelect");
+      s2Sel.innerHTML = data.weights.sovits.map((w) =>
+        `<option value="${w.path}" ${w.name === data.active_weights.sovits_name ? "selected" : ""}>${w.name}${w.recommended ? " ★" : ""}</option>`
+      ).join("");
+
+      state.presets = data.presets;
+      state.history = data.history;
+      state.comparisons = data.comparisons;
+
+      renderPresets(data.presets);
+      renderHistory();
+      renderComparisons(data.comparisons);
+      renderShowcase(data.showcase, data.qa_bench);
+    }
+
+    init();
+  </script>
+</body>
+</html>

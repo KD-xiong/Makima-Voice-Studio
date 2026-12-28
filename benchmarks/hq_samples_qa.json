@@ -1,0 +1,42 @@
+[
+  {
+    "filename": "01_jp_gentle.wav",
+    "dur": 5.59,
+    "whisper": "今日はとても静かな午後だね。もう少しだけ私とお話ししていいかな?",
+    "intelligibility": 0.9667,
+    "clarity_2_10k": 4.06,
+    "flatness": 0.34777,
+    "sim_makima": 0.849,
+    "margin_reze": 0.176
+  },
+  {
+    "filename": "02_jp_dominant.wav",
+    "dur": 6.91,
+    "whisper": "私の命令は絶対だよ。いい子にしていれば、ちゃんとご褒美をあげるからね。",
+    "intelligibility": 1.0,
+    "clarity_2_10k": 3.47,
+    "flatness": 0.33512,
+    "sim_makima": 0.896,
+    "margin_reze": 0.215
+  },
+  {
+    "filename": "03_zh_gentle.wav",
+    "dur": 5.07,
+    "whisper": "今天的天气很舒服,难得休息,要不要陪我一起去看场电影?",
+    "intelligibility": 0.9811,
+    "clarity_2_10k": 2.98,
+    "flatness": 0.33898,
+    "sim_makima": 0.838,
+    "margin_reze": 0.193
+  },
+  {
+    "filename": "04_zh_dominant.wav",
+    "dur": 5.71,
+    "whisper": "只要你乖乖听我的话,不管什么愿望,我都可以替你实现。",
+    "intelligibility": 0.9804,
+    "clarity_2_10k": 4.54,
+    "flatness": 0.35777,
+    "sim_makima": 0.845,
+    "margin_reze": 0.252
+  }
+]

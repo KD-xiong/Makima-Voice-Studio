@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Runtime generated outputs & user uploads
+outputs/
+webui_history/
+*.tmp
+
+# Cloned upstream GPT-SoVITS if placed inside this folder
+GPT-SoVITS/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

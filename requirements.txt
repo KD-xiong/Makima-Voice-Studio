@@ -1,0 +1,8 @@
+# Extra lightweight dependencies for Makima Voice Studio WebUI
+# Install these inside your existing GPT-SoVITS Python environment.
+fastapi>=0.115.0,<0.116.0
+starlette>=0.41.0,<0.42.0
+uvicorn>=0.32.0
+python-multipart>=0.0.9
+soundfile>=0.12.1
+numpy>=1.26.0,<2.0.0
